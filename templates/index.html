@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Tailor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>AI Resume Tailor</h1>
+            <p class="subtitle">Tailor your resume to any job description with the help of AI.</p>
+        </header>
+
+        <section class="card">
+            <form id="tailor-form" class="form" enctype="multipart/form-data" novalidate>
+                <div class="form-field">
+                    <label for="job_url">Job Description URL</label>
+                    <input type="url" id="job_url" name="job_url" placeholder="https://example.com/job-posting" required>
+                    <p class="help-text">Paste the link to the job posting you want to target.</p>
+                </div>
+
+                <div class="form-field">
+                    <label for="resume">Resume PDF</label>
+                    <input type="file" id="resume" name="resume" accept="application/pdf" required>
+                    <p class="help-text">Upload your current resume in PDF format (LinkedIn export or personal resume).</p>
+                </div>
+
+                <button type="submit" id="submit-btn">Tailor My Resume</button>
+            </form>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Tailoring your resume. This may take up to a minute...</p>
+            </div>
+
+            <div id="status" class="status" role="alert" aria-live="polite"></div>
+
+            <div id="download-section" class="download hidden">
+                <h2>Your tailored resume is ready</h2>
+                <div class="download-buttons">
+                    <a id="docx-link" class="download-btn" download>Download Word (.docx)</a>
+                    <a id="pdf-link" class="download-btn" download>Download PDF (.pdf)</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Tip: Review the tailored resume to ensure it accurately reflects your experience.</p>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
