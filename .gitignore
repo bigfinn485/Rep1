@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.venv
+venv/
+ENV/
+
+# PyInstaller
+*.spec
+
+# Logs
+*.log
+
+# IDE directories
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
